@@ -1,0 +1,58 @@
+const memories = [
+  'Іринко, а пам’ятаєш, із чого все почалося? Ми знайшли одне одного в Tinder.',
+  'Ти тоді наважилася приїхати до мене. Як же я радий, що ти це зробила.',
+  'Коли я вперше побачив тебе наживо, то подумав: «Яка ж ти красива».',
+  'Ти трохи соромилася. А потім ми стільки всього обговорили!',
+  'Ти сказала, що ми не будемо разом. А я вже тоді закохався в тебе.',
+  'Тепер ти називаєш мене зайчиком. Особливо люблю чути це, коли ми ось так поруч.',
+  'Моє янголятко, можна я ще хвилинку так полежу?',
+  'А цю пику впізнаєш? Заради твоєї усмішки я ще й не таку скорчу.',
+  'А якщо пика не допоможе, твій зайчик завжди може бовкнути якусь дурницю.',
+  'А тут я згадав твоє «Ой, я забула!». Мені іноді достатньо лише глянути на тебе — і ти вже знаєш, про що я.',
+  'Сонце, ти й сьогодні така ж красива, як тоді, коли ми вперше побачилися.',
+  'Дивлюся на цей кадр і знову згадую ту твою першу поїздку до мене.',
+  'Пам’ятаєш букет? Я просто хотів зробити тобі приємно. Знаю ж, як сильно ти любиш квіти.',
+  'Якби сьогодні я вибирав для тебе букет, то взяв би троянди.',
+  'Тут у кадрі тільки руки. А я дивлюся й одразу згадую відчуття твоєї долоні.',
+  'Люблю, коли можна отак гратися пальцями й балакати про все на світі.',
+  'Янголятко, сонце, Іринка. Три способи покликати тебе ближче.',
+  'А іноді хочеться просто стиснути твою руку. Я тут, сонце.',
+  'Оце фото я б затримав ще на хвилинку. Як і твою руку.',
+  'З днем народження, моє янголятко. Це серце для тебе. І в мене є ще дещо — твій лист.'
+];
+function showAlbum(){
+  clearInterval(slideshowTimer);
+  app.innerHTML='<section class="play slides"><div class="script">Іринці від Олега</div><figure><img id="slidePhoto" alt=""><figcaption id="caption"></figcaption></figure><div class="nav"><button id="prevSlide">Назад</button><span id="slideNumber"></span><button id="nextSlide">Далі</button></div><details><summary>Усі 20 листівок</summary><div class="collection"></div></details><button id="toLetter" class="primary">До святкового листа</button></section>';
+  let current=-1, last=0, lastTick=performance.now();
+  const photo=app.querySelector('#slidePhoto'),collection=app.querySelector('.collection');
+  const end=()=>{clearInterval(slideshowTimer);finish(true);window.scrollTo(0,0)};
+  function draw(index){
+    if(index===current)return;
+    current=index;photo.src='cards/'+all[index]+'.webp';photo.alt='Листівка '+(index+1);
+    app.querySelector('#caption').textContent=memories[index];
+    app.querySelector('#slideNumber').textContent=(index+1)+' / '+all.length;
+    app.querySelector('#prevSlide').disabled=index===0;
+    app.querySelector('#nextSlide').textContent=index===all.length-1?'До листа':'Далі';
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)photo.animate([{opacity:.2},{opacity:1}],{duration:520});
+  }
+  function jump(index){
+    if(index>=all.length){end();return}
+    albumMusic.jump(index,all.length);lastTick=performance.now();last=0;draw(index);
+  }
+  for(const [i,id] of all.entries()){
+    const btn=document.createElement('button');btn.innerHTML='<img loading="lazy" src="cards/'+id+'.webp" alt="Перейти до листівки '+(i+1)+'">';
+    btn.onclick=()=>{jump(i);app.querySelector('details').open=false;photo.scrollIntoView({block:'center'})};collection.append(btn);
+  }
+  app.querySelector('#prevSlide').onclick=()=>jump(Math.max(0,current-1));
+  app.querySelector('#nextSlide').onclick=()=>jump(current+1);
+  app.querySelector('#toLetter').onclick=end;
+  draw(0);window.scrollTo(0,0);
+  slideshowTimer=setInterval(()=>{
+    const p=albumMusic.position();
+    if(p){
+      if(current===all.length-1 && (p.state===0 || (last>p.duration*.95 && p.time<1))){end();return}
+      if(p.state===1){draw(Math.min(all.length-1,Math.floor(p.time*all.length/p.duration)));last=p.time}
+      lastTick=performance.now();
+    }else if(performance.now()-lastTick>=8500){jump(current+1)}
+  },250);
+}
