@@ -6,7 +6,6 @@ const chapters = [
 ];
 const all=chapters.flatMap(c=>c[2]);
 let owned=[];
-try{owned=[...new Set(JSON.parse(localStorage.getItem('our-postcards-v1')||'[]'))].filter(id=>all.includes(id))}catch{}
 const app=document.querySelector('#app'), popup=document.querySelector('#popup');
 let slideshowTimer;
 function cover(){
@@ -64,7 +63,7 @@ function play(){
   app.querySelector('#album').append(gallery());
   function win(){
     if(owned.includes(id))return;
-    owned.push(id);try{localStorage.setItem('our-postcards-v1',JSON.stringify(owned))}catch{}
+    owned.push(id);
     reveal(id);popup.addEventListener('close',()=>{play();window.scrollTo(0,0)},{once:true});
   }
   function button(label,click,parent=area){
@@ -136,6 +135,6 @@ function finish(fromAlbum=false){
     document.querySelector('article').hidden=false;
     for(let i=0;i<16;i++){const heart=document.createElement('span');heart.className='spark';heart.textContent='♥';heart.style.left=(4+Math.random()*91)+'%';heart.style.animationDelay=Math.random()*.35+'s';document.body.append(heart);setTimeout(()=>heart.remove(),2300)}};
   if(fromAlbum){again.textContent='Переглянути альбом знову';again.onclick=()=>{albumMusic.openAlbum();showAlbum()};return}
-  again.onclick=()=>{albumMusic.restart();owned=[];try{localStorage.removeItem('our-postcards-v1')}catch{}play()}
+  again.onclick=()=>{albumMusic.restart();owned=[];play()}
 }
-home.onclick=cover;cover();
+document.querySelector('#home').onclick=cover;

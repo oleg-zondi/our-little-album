@@ -4,3 +4,15 @@
 
 .musicJump{color:#853448;text-decoration:none;border:1px solid #c9a995;border-radius:2em;padding:8px 16px}.musicJump:focus-visible{outline:3px solid #285658}#music{text-align:center;max-width:430px;margin:22px auto 32px;padding:16px}#music h2{font-size:1.85rem}#music p{margin:10px 0}#music iframe{display:block;margin:auto;width:min(100%,355px);height:200px;border:0;border-radius:8px}
 .slides figure{margin:16px auto;max-width:610px}.slides figure img{display:block;width:min(100%,52vh,450px);margin:auto;box-shadow:0 5px 15px #53332425}.slides figcaption{font:italic clamp(1.16rem,3vw,1.55rem)/1.36 Georgia;margin:16px auto;max-width:540px}.nav{display:flex;align-items:center;justify-content:center;gap:16px}.slides details{margin:18px auto}.slides summary{cursor:pointer;color:#883644}.slides .nav button:disabled{opacity:.45}
+
+#entry:not([hidden]){display:grid;place-items:center;min-height:100svh;padding:22px}
+.entry-card{width:min(100%,390px);padding:clamp(18px,6vw,32px);border:1px solid #c9a995;border-radius:14px;background:#fffaf0;box-shadow:0 8px 25px #53332425}
+.entry-card h1{font-size:clamp(1.8rem,7vw,2.4rem);margin:0}
+.entry-heart{color:#a33140;font-size:2rem}
+.entry-card form{display:grid;gap:8px}
+.entry-card label{font-weight:bold}
+.entry-card input{width:100%;min-height:46px;padding:8px 12px;font:inherit;color:inherit;background:#fff;border:1px solid #af8c75;border-radius:8px}
+.entry-card small{line-height:1.35}
+.entry-card button{margin-top:7px;min-height:46px}
+#entryFeedback{margin:0;color:#81323b}
+#entryFeedback:empty{display:none}
