@@ -286,3 +286,65 @@ input,button {
 @media (max-width:380px) {
   .hero h1 { font-size:clamp(2.58rem, 13vw, 3.4rem); }
 }
+
+/* Broad satin folds stay visible around the raised stationery. */
+body {
+  background: #ddabae;
+  --relief: inset 1px 2px 2px #fff9ee, inset -2px -3px 4px #af765644,
+    1px 2px #d6ac98, 2px 4px #bd8c78, 3px 6px #9f705f,
+    5px 12px 12px #54233636, 9px 23px 35px #51253635;
+}
+body::before {
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background: url("rose-satin.webp") center / cover;
+}
+header, .hero, .play, .entry-card, #music, .letter, .challenge, dialog, .slide-frame {
+  background:linear-gradient(141deg,#fffaf1 0%,#fff1e1 48%,#f6dbca 100%);
+  box-shadow:var(--relief); border:1px solid #c59787;
+}
+header { border-radius:0 0 1.4rem 1.4rem; }
+.hero,.play { margin:clamp(18px,4vw,55px) auto; width:94%; border-radius:24px; }
+.hero { width:96%; }
+#music { width:min(90%,430px); border-radius:18px; }
+.album-footer {background:#fff1e4e8;border-radius:18px 18px 0 0;}
+.heroart { box-shadow:2px 3px #d7ac91,4px 6px #b88874,6px 13px 11px #56293c55,12px 27px 33px #57203942; }
+.heroart img,.slide-stage { border:1px solid #ba8e7a; }
+button:not(.brand,.motion-toggle,.tile,.mosaic button) {
+  background-image:linear-gradient(#fffaf0,#f8e5d5 56%,#e8c7af);
+  box-shadow:inset 0 2px 1px #fff9,0 2px #bd8f79,0 4px #9a6c59,2px 7px 8px #67313e3b;
+}
+button:is(.primary,#close):not(.brand,.motion-toggle,.tile,.mosaic button) {
+  background-image:linear-gradient(170deg,#de8397,#ac405e 47%,#862944 80%,#a03e59);
+  box-shadow:inset 0 2px 2px #ffdbdeab,0 2px #75253e,0 5px #57172b,2px 9px 10px #61273750;
+}
+button:not(.brand,.motion-toggle):active { translate:0 2px; }
+.entry-card input { box-shadow:inset 1px 3px 6px #75433530,0 1px white; }
+:is(.hero,.play,.entry-card,#music) :is(h1,h2) {
+  font-weight:700; line-height:1.1; color:#9b415c; letter-spacing:-.035em;
+  text-shadow:-1px -1px #ffe0ce,1px 1px #963b53,2px 2px #8b324c,3px 3px #802c44,
+    4px 4px #70263d,5px 5px #612036,6px 6px #561f32,8px 10px 6px #64293b49;
+}
+:is(.hero,.play) :is(h1,h2) em {color:#ca647e;}
+.brand,.script,.slides figcaption {text-shadow:-.5px -.6px #fff6eb,1px 1px #d39c9a,1.6px 2px #b87b80,2px 4px 3px #6e2b4240;}
+.heart-sky span,.frame-heart,.entry-heart,.spark,.slide-sparks span,.brand-heart,.album-footer b,
+.heroart::after,.entry-card::after,.caption-hearts {
+  display:inline-block;width:1.5em;height:1.5em;
+  background: url("heart-jewel.webp") center/contain no-repeat;
+  color:transparent!important;text-shadow:none!important;
+  filter:drop-shadow(2px 4px 2px #59183066);vertical-align:middle;
+}
+.heroart::after,.entry-card::after { content:"";width:1.55em;height:1.55em;bottom:-.45em;right:-.24em; }
+.entry-heart {font-size:2.5rem;border:0;}
+.caption-hearts {width:4.5em;background-size:1.5em;background-repeat:repeat-x;}
+.heart-sky span {animation-name:satin-drift;opacity:.85;}
+@keyframes satin-drift {
+  0% {opacity:0;transform:translateY(0) rotate(-16deg);}
+  10%,85% {opacity:.88;}
+  55% {transform:translate(var(--heart-drift),-58vh) rotate(18deg);}
+  100% {opacity:0;transform:translateY(calc(-100vh - 6rem)) rotate(-12deg);}
+}
+@media(max-width:680px) {
+  .hero,.play {width:92%;}
+  .hero h1 {font-size:clamp(2.3rem,10vw,3.65rem);}
+  .hero button {margin-top:.6rem;}
+}
