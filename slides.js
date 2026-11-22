@@ -20,20 +20,79 @@ const memories = [
   'Оце фото я б затримав ще на хвилинку. Як і твою руку.',
   'З днем народження, моє янголятко. Це серце для тебе. І в мене є ще дещо — твій лист.'
 ];
+const slideEffects = [
+  'heart', 'fold', 'film', 'iris', 'ribbon',
+  'fold', 'iris', 'film', 'ribbon', 'heart',
+  'film', 'iris', 'heart', 'ribbon', 'fold',
+  'iris', 'ribbon', 'fold', 'film', 'heart'
+];
+
 function showAlbum(){
   clearInterval(slideshowTimer);
-  app.innerHTML='<section class="play slides"><div class="script">Іринці від Олега</div><figure><img id="slidePhoto" alt=""><figcaption id="caption"></figcaption></figure><div class="nav"><button id="prevSlide">Назад</button><span id="slideNumber"></span><button id="nextSlide">Далі</button></div><details><summary>Усі 20 листівок</summary><div class="collection"></div></details><button id="toLetter" class="primary">До святкового листа</button></section>';
+  app.innerHTML='<section class="play slides"><div class="script">Іринці від Олега</div><figure><div class="slide-frame"><div class="slide-stage"></div><span class="frame-heart frame-heart-top" aria-hidden="true">♥</span><span class="frame-heart frame-heart-bottom" aria-hidden="true">♡</span><div class="slide-sparks" aria-hidden="true"></div></div><figcaption id="caption"></figcaption><div class="caption-hearts" aria-hidden="true">♡ ♥ ♡</div></figure><div class="nav"><button id="prevSlide">Назад</button><span id="slideNumber"></span><button id="nextSlide">Далі</button></div><details><summary>Усі 20 листівок</summary><div class="collection"></div></details><button id="toLetter" class="primary">До святкового листа</button></section>';
   let current=-1, last=0, lastTick=performance.now();
-  const photo=app.querySelector('#slidePhoto'),collection=app.querySelector('.collection');
+  const stage = app.querySelector('.slide-stage');
+  const sparks = app.querySelector('.slide-sparks');
+  const collection = app.querySelector('.collection');
+  const caption = app.querySelector('#caption');
+  const number = app.querySelector('#slideNumber');
+  const prev = app.querySelector('#prevSlide');
+  const next = app.querySelector('#nextSlide');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let request = 0;
   const end=()=>{clearInterval(slideshowTimer);finish(true);window.scrollTo(0,0)};
-  function draw(index){
-    if(index===current)return;
-    current=index;photo.src='cards/'+all[index]+'.webp';photo.alt='Листівка '+(index+1);
-    app.querySelector('#caption').textContent=memories[index];
-    app.querySelector('#slideNumber').textContent=(index+1)+' / '+all.length;
-    app.querySelector('#prevSlide').disabled=index===0;
-    app.querySelector('#nextSlide').textContent=index===all.length-1?'До листа':'Далі';
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)photo.animate([{opacity:.2},{opacity:1}],{duration:520});
+
+  async function draw(index) {
+    if (index === current) return;
+    current = index;
+    const requested = ++request;
+    prev.disabled = index === 0;
+    next.textContent = index === all.length - 1 ? 'До листа' : 'Далі';
+
+    const photo = new Image();
+    photo.src = 'cards/' + all[index] + '.webp';
+    photo.alt = 'Листівка ' + (index + 1);
+    try {
+      await photo.decode();
+    } catch {
+      // Show the browser's image fallback if the card could not be decoded.
+    }
+    if (requested !== request || !stage.isConnected) return;
+
+    const previous = stage.lastElementChild;
+    if (previous && !motion.matches) {
+      previous.className = 'slide-layer slide-outgoing';
+      previous.alt = '';
+      stage.replaceChildren(previous, photo);
+    } else {
+      stage.replaceChildren(photo);
+    }
+    photo.className = 'slide-layer slide-incoming effect-' + slideEffects[index];
+    photo.addEventListener('animationend', () => {
+      if (stage.lastElementChild === photo) previous?.remove();
+    }, {once:true});
+    caption.textContent = memories[index];
+    caption.classList.remove('caption-enter');
+    void caption.offsetWidth;
+    caption.classList.add('caption-enter');
+    number.textContent = (index + 1) + ' / ' + all.length;
+
+    sparks.replaceChildren();
+    if (slideEffects[index] === 'heart' && !motion.matches) {
+      for (let i = 0; i < 8; i++) {
+        const heart = document.createElement('span');
+        heart.textContent = i % 3 === 0 ? '♡' : '♥';
+        const angle = i * Math.PI / 4;
+        heart.style.setProperty('--spark-x', Math.cos(angle) * 49 + '%');
+        heart.style.setProperty('--spark-y', Math.sin(angle) * 49 + '%');
+        heart.style.setProperty('--spark-delay', i * 28 + 'ms');
+        sparks.append(heart);
+      }
+    }
+    if (index + 1 < all.length) {
+      const upcoming = new Image();
+      upcoming.src = 'cards/' + all[index + 1] + '.webp';
+    }
   }
   function jump(index){
     if(index>=all.length){end();return}
@@ -41,7 +100,7 @@ function showAlbum(){
   }
   for(const [i,id] of all.entries()){
     const btn=document.createElement('button');btn.innerHTML='<img loading="lazy" src="cards/'+id+'.webp" alt="Перейти до листівки '+(i+1)+'">';
-    btn.onclick=()=>{jump(i);app.querySelector('details').open=false;photo.scrollIntoView({block:'center'})};collection.append(btn);
+    btn.onclick=()=>{jump(i);app.querySelector('details').open=false;stage.scrollIntoView({block:'center'})};collection.append(btn);
   }
   app.querySelector('#prevSlide').onclick=()=>jump(Math.max(0,current-1));
   app.querySelector('#nextSlide').onclick=()=>jump(current+1);
