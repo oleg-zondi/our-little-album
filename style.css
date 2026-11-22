@@ -392,3 +392,7 @@ button:not(.brand,.motion-toggle):active { translate:0 2px; }
   input:is([type="text"],[type="password"]) {cursor:text;}
   button:disabled {cursor:default;}
 }
+.quest-note {width:100%;margin:.4em auto;padding:1em;background:#f6dfd0;border-radius:10px;color:#602337;font-weight:bold;}
+.board.quest-map {display:grid;width:min(100%,330px);margin:auto;gap:4px;}
+.board.quest-map button {min-width:0;min-height:42px;padding:0;border-radius:8px;}
+.board.quest-map button:disabled {opacity:.8;color:#694437;background:#d8b8a6;}

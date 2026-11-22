@@ -23,26 +23,26 @@ function gallery(cards=owned){
   return group
 }
 const quests = [
-  ['Злови мою усмішку','Знайди три усміхнені личка серед серйозних.','collect',['🙂','😌','😄','😐','😆','😴'],[0,2,4]],
-  ['Кумедний портрет','Склади мій портрет: вибери очі, а потім усмішку.','sequence',['👀','👃','👄'],[0,2]],
-  ['Промінчик','Посунь сонечко до позначки, щоб засвітити наш кадр.','slider',72,'☀'],
-  ['Вечір в одному кадрі','Збери фразу, яку я сказав би фотографу. Почни з «Ще».','words',['Ще','одне','селфі']],
-  ['Повітряна пошта','Достав цьом через дві подушки. Торкайся слідів від одного сердечка до трьох.','sequence',['♥','♥♥','♥♥♥'],[0,1,2]],
-  ['Затишний куточок','Склади мозаїку: торкнися двох фрагментів, щоб поміняти їх місцями.','puzzle'],
-  ['Ще трішечки','Переведи хвилинну стрілку з 00 на 01.','clock'],
-  ['Маленьке послання','Склади записку. Почни зі слова «Чекаю».','words',['Чекаю','на','поцілунок']],
-  ['Тихий поцілунок','Збери три місяці, поки навколо сплять зірки.','collect',['☾','✦','☽','✧','🌙','★'],[0,2,4]],
-  ['Ку-ку!','Яка деталь із нашого кадру ховається за шторкою? Відсунь її до краю.','curtain'],
-  ['У дзеркалі','Збери відображення: вибери два шматочки, щоб поміняти їх місцями.','puzzle'],
-  ['Дорога вдвох','Проклади маршрут: спершу ключ, потім машина, а тоді дім.','sequence',['🔑','🚗','🏡','🚲'],[0,1,2]],
-  ['Букет для тебе','Збери в букет троянду, ромашку й тюльпан.','collect',['🌹','🍃','🌼','🌷','🍂','🌿'],[0,2,3]],
-  ['Ведмедик на варті','Розстав подарунки: посередині букет, ліворуч ведмедик, праворуч пакунок. Обирай зліва направо.','sequence',['🧸','💐','🎁'],[0,1,2]],
-  ['Тепло долоні','Пересунь долоньку до позначки зустрічі.','slider',65,'✋'],
-  ['Танець пальців','Повтори маленький танець: мізинець, великий, вказівний.','sequence',['Мізинець','Великий','Вказівний','Середній'],[0,1,2]],
-  ['Знайомий дотик','Упізнаєш цей момент за фрагментами? Збери квадрат, міняючи шматочки попарно.','puzzle'],
-  ['Наш тихий пароль','Склади повідомлення, яке можна передати одним стиском руки. Почни з «Я».','words',['Я','тут','поруч']],
-  ['Ще один дотик','Знайди усі три сердечка, заховані між зірками.','collect',['♡','☆','♥','✶','💗','★'],[0,2,4]],
-  ['Одне серце на двох','Зсунь половинки нашого серця разом.','heart']
+  ['Прояви перший кадр','У фотолабораторії переплутали знімки нашої зустрічі. Розташуй їх у часі: від першого повідомлення до вечора разом.','order',['Знайомство в Tinder','Твоя поїздка до мене','Перша зустріч наживо','Довга розмова']],
+  ['Секрет кумедної пики','Запам’ятай мою гримасу по частинках. Сховай записку й повтори рухи в тому самому порядку.','memory',['Підморгнути','Надути щоки','Усміхнутися'],3],
+  ['Стежка до сонця','Проведи промінчик до сонця. Торкайся сусідніх клітинок по вертикалі або горизонталі. Через огорожу пройти не можна.','route',['S.#G','..#.','#...'],'☀️'],
+  ['Знімок розсипався','У кадрі переплуталися куточки. Торкнися двох фрагментів, щоб поміняти їх місцями й зібрати фото.','puzzle',2],
+  ['Пошта для Іринки','Розклади речі зліва направо. Марка остання. Конверт одразу перед маркою. Ручка лежить перед запискою.','order',['Ручка','Записка','Конверт','Марка']],
+  ['Секрет під подушкою','На краю записки намальовані маленькі знаки. Запам’ятай їх зліва направо, а потім відтвори.','memory',['Місяць','Серце','Зірка','Хмарка'],4],
+  ['Дві подушки','Достав поцілунок до другої подушки. Можна рухатися лише на сусідню клітинку зі спільним боком.','route',['S.#G','#.#.','....','.##.'],'💋'],
+  ['Записка навпаки','Я написав фразу задом наперед: «учох ебет итянйібо». Прочитай слова справа наліво, а потім склади мою записку.','order',['Хочу','тебе','обійняти']],
+  ['Кадр перед сном','Краї подушки й лінії малюнка підкажуть, де який фрагмент. Міняй фрагменти попарно.','puzzle',3],
+  ['Сузір’я для двох','Зорі на записці утворили візерунок. Запам’ятай його й повтори після того, як сховаєш записку.','memory',['✦ Зірка','☾ Місяць','☀ Сонце','♡ Серце'],4],
+  ['Дзеркальне селфі','У дзеркалі все ніби знайоме, але частини знімка помінялися місцями. Віднови кадр.','puzzle',3],
+  ['Дорога до тебе','Дорогою до будиночка забери ключ. Натискай на сусідні клітинки, оминаючи огорожу.','route',['S..#G','.##..','..K.#','.#...'],'🏡'],
+  ['У квітковій крамниці','Склади букет зліва направо. Твоя улюблена квітка в кінці. Ромашка одразу перед нею. Лілія стоїть між тюльпаном і ромашкою.','order',['Тюльпан','Лілія','Ромашка','Троянда']],
+  ['Записка флориста','Я залишив замовлення на квіти. Запам’ятай послідовність, навіть якщо якась квітка повториться.','memory',['Троянда','Ірис','Півонія','Лілія'],5],
+  ['Загублена стрічка','Забери ключ від скриньки й донеси його до подарунка. Крок назад дозволений.','route',['S#..G','...#.','.###.','..K..'],'🎁'],
+  ['Танець пальців','Запам’ятай, в якій послідовності я торкаюся твоїх пальців. Потім повтори весь танець.','memory',['Мізинець','Вказівний','Великий','Середній'],5],
+  ['Знайомий дотик','Склади дев’ять фрагментів. Почни з деталі, яка має продовження на сусідньому шматочку.','puzzle',3],
+  ['Чотири конверти','Відкрий конверти по черзі. Сонце одразу після місяця. Зірка остання. Серце стоїть перед місяцем.','order',['Серце','Місяць','Сонце','Зірка']],
+  ['Ключ від останнього листа','Ключ залишився в дальньому куточку. Забери його, а тоді знайди стежку до листа.','route',['S...#G','.##.#.','.#....','...##.','K#....'],'💌'],
+  ['Одне серце на двох','Остання листівка має два замочки. Запам’ятай знаки для першого, а тоді склади наш останній кадр.','final',['Сонце','Серце','Троянда','Місяць'],5]
 ];
 function shuffled(values){
   const copy=values.slice();
@@ -71,22 +71,40 @@ function play(){
   function button(label,click,parent=area){
     const b=document.createElement('button');b.textContent=label;b.onclick=()=>click(b);parent.append(b);return b
   }
-  if(['sequence','collect','words'].includes(kind)){
-    const goal=kind==='words'?items.map((_,i)=>i):answer;
-    const picked=[];
-    for(const i of shuffled(items.map((_,i)=>i))){
-      button(items[i],b=>{
-        if(!(kind==='collect'?goal.includes(i):goal[picked.length]===i)){
-          feedback.textContent=kind==='collect'?'Пошукай ще. Уже зібране лишається в тебе.':'Спробуй інший наступний крок.';return
+  function sequence(labels, target, done, memory=false){
+    let picked=[];
+    const options=shuffled(labels.map((_,i)=>i));
+    function begin(){
+      picked=[];area.replaceChildren();
+      feedback.textContent='Обрано 0 із '+target.length;
+      for(const i of options)button(labels[i],b=>{
+        if(i!==target[picked.length]){
+          feedback.textContent=memory?'Спробуй ще раз із першого знака або підглянь записку.':'Цей крок поки не підходить. Перечитай підказку.';
+          if(memory)picked=[];
+          return
         }
-        b.disabled=true;picked.push(i);
-        feedback.textContent=kind==='words'?picked.map(k=>items[k]).join(' '):'Готово '+picked.length+' із '+goal.length;
-        if(picked.length===goal.length)win()
-      })
+        picked.push(i);
+        if(!memory)b.disabled=true;
+        feedback.textContent=picked.map(k=>labels[k]).join(' → ');
+        if(picked.length===target.length)done()
+      });
+      if(memory)button('Підглянути записку',peek)
     }
-  }else if(kind==='puzzle'){
-    const order=[1,0,3,2];let chosen=null;
-    area.classList.add('mosaic');
+    function peek(){
+      area.replaceChildren();feedback.textContent='';
+      const note=document.createElement('p');note.className='quest-note';
+      note.textContent=target.map(i=>labels[i]).join(' → ');area.append(note);
+      button('Запам’ятала',begin)
+    }
+    if(memory)peek();else begin()
+  }
+  function mosaic(size){
+    area.replaceChildren();area.className='board mosaic';
+    const pieces=Array.from({length:size*size},(_,i)=>i);
+    const cycle=shuffled(pieces), order=pieces.slice();
+    cycle.forEach((slot,i)=>{order[slot]=cycle[(i+1)%cycle.length]});
+    let chosen=null;
+    area.style.gridTemplateColumns='repeat('+size+',1fr)';
     function draw(){
       area.replaceChildren();
       order.forEach((piece,slot)=>{
@@ -97,37 +115,47 @@ function play(){
           if(order.every((p,i)=>p===i))win()
         });
         b.style.backgroundImage='url(cards/'+id+'.webp)';
-        b.style.backgroundPosition=(piece%2*100)+'% '+(Math.floor(piece/2)*100)+'%';
+        b.style.backgroundSize=size*100+'% '+size*100+'%';
+        b.style.backgroundPosition=(piece%size*100/(size-1))+'% '+(Math.floor(piece/size)*100/(size-1))+'%';
         b.setAttribute('aria-label','Місце '+(slot+1)+', фрагмент '+(piece+1));
         b.setAttribute('aria-pressed',String(chosen===slot))
       })
     }draw()
-  }else if(kind==='clock'){
-    const dial=document.createElement('output');dial.textContent='00 хв';area.append(dial);
-    let minutes=0;
-    for(const [label,change] of [['−1 хв',-1],['+1 хв',1]])button(label,()=>{minutes=(minutes+change+60)%60;dial.textContent=String(minutes).padStart(2,'0')+' хв';if(minutes===1)win()});
-  }else{
-    area.classList.add('sliderGame');
-    const scene=document.createElement('div');scene.className='scene '+kind;area.append(scene);
-    const input=document.createElement('input');input.type='range';input.min=0;input.max=100;input.value=0;input.setAttribute('aria-label',instruction);area.append(input);
-    if(kind==='heart'||kind==='curtain'){
-      scene.style.setProperty('--art','url(cards/'+id+'.webp)');
-      scene.innerHTML='<i></i><i></i>'
-    }else{
-      scene.innerHTML='<span></span><b>♡</b>';scene.firstChild.textContent=answer;
-      scene.lastChild.style.left=items+'%';
+  }
+  if(kind==='memory'||kind==='final'){
+    const code=Array.from({length:answer},()=>Math.floor(Math.random()*items.length));
+    if(code.every(i=>i===code[0]))code[1]=(code[0]+1)%items.length;
+    sequence(items,code,()=>{
+      if(kind==='memory'){win();return}
+      feedback.textContent='Перший замочок відкрито. Міняй фрагменти попарно, щоб зібрати листівку.';
+      mosaic(3)
+    },true)
+  }else if(kind==='order'){
+    sequence(items,items.map((_,i)=>i),win)
+  }else if(kind==='puzzle'){
+    mosaic(items)
+  }else if(kind==='route'){
+    const map=items.join(''), width=items[0].length;
+    let position=map.indexOf('S'), hasKey=false;
+    area.classList.add('quest-map');area.style.gridTemplateColumns='repeat('+width+',1fr)';
+    const names={'#':'Огорожа','.':'Стежка',S:'Старт',K:'Ключ',G:'Мета'};
+    function paint(){
+      Array.from(area.children).forEach((b,i)=>{
+        const tile=map[i];
+        b.textContent=i===position?'💗':tile==='G'?answer:tile==='K'&&!hasKey?'🔑':tile==='#'?'▧':'·';
+        b.setAttribute('aria-label',(Math.floor(i/width)+1)+' ряд, '+(i%width+1)+' стовпчик: '+(i===position?'Ти тут':tile==='K'&&hasKey?'Стежка':names[tile]))
+      })
     }
-    function adjust(){
-      const n=Number(input.value);
-      scene.style.setProperty('--gap',((100-n)*.5)+'%');scene.style.setProperty('--slide',n+'%');
-      if(kind==='slider'){scene.firstChild.style.left=n+'%';feedback.textContent=Math.abs(n-items)<=5?'На місці!':n<items?'Трохи правіше.':'Трохи лівіше.'}
-      else feedback.textContent=n+'%';
-    }
-    input.oninput=adjust;adjust();
-    button(kind==='heart'?'З’єднати серце':kind==='curtain'?'Зазирнути':'Зафіксувати',()=>{
-      if(kind==='slider'?Math.abs(Number(input.value)-items)<=5:Number(input.value)>=97)win();
-      else feedback.textContent=kind==='slider'?'Сумісти символ із сердечком.':'Посунь повзунок до правого краю.'
-    })
+    Array.from(map).forEach((tile,i)=>{
+      const b=button('',()=>{
+        const distance=Math.abs(i%width-position%width)+Math.abs(Math.floor(i/width)-Math.floor(position/width));
+        if(distance!==1){feedback.textContent='Обери сусідню клітинку зі спільним боком.';return}
+        if(tile==='G'&&map.includes('K')&&!hasKey){feedback.textContent='Спершу забери золотий ключ.';return}
+        position=i;if(tile==='K')hasKey=true;paint();
+        feedback.textContent=hasKey?'Ключ у тебе. Тепер до мети!':'';
+        if(tile==='G')win()
+      });b.disabled=tile==='#'
+    });paint()
   }
 }
 function finish(fromAlbum=false){
