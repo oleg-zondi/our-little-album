@@ -31,3 +31,14 @@ entryForm.addEventListener('submit', async (event) => {
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) window.location.reload();
 });
+
+
+const motionToggles = document.querySelectorAll('[data-motion-toggle]');
+for (const button of motionToggles) {
+  button.addEventListener('click', () => {
+    const paused = document.body.classList.toggle('calm-album');
+    for (const toggle of motionToggles) {
+      toggle.setAttribute('aria-pressed', String(paused));
+    }
+  });
+}

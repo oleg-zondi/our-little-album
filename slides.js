@@ -59,8 +59,9 @@ function showAlbum(){
     }
     if (requested !== request || !stage.isConnected) return;
 
+    const reducedMotion = motion.matches || document.body.classList.contains('calm-album');
     const previous = stage.lastElementChild;
-    if (previous && !motion.matches) {
+    if (previous && !reducedMotion) {
       previous.className = 'slide-layer slide-outgoing';
       previous.alt = '';
       stage.replaceChildren(previous, photo);
@@ -68,9 +69,11 @@ function showAlbum(){
       stage.replaceChildren(photo);
     }
     photo.className = 'slide-layer slide-incoming effect-' + slideEffects[index];
-    photo.addEventListener('animationend', () => {
+    function removePrevious() {
       if (stage.lastElementChild === photo) previous?.remove();
-    }, {once:true});
+    }
+    photo.addEventListener('animationend', removePrevious, {once:true});
+    photo.addEventListener('animationcancel', removePrevious, {once:true});
     caption.textContent = memories[index];
     caption.classList.remove('caption-enter');
     void caption.offsetWidth;
@@ -78,7 +81,7 @@ function showAlbum(){
     number.textContent = (index + 1) + ' / ' + all.length;
 
     sparks.replaceChildren();
-    if (slideEffects[index] === 'heart' && !motion.matches) {
+    if (slideEffects[index] === 'heart' && !reducedMotion) {
       for (let i = 0; i < 8; i++) {
         const heart = document.createElement('span');
         heart.textContent = i % 3 === 0 ? '♡' : '♥';
