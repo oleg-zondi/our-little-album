@@ -348,3 +348,47 @@ button:not(.brand,.motion-toggle):active { translate:0 2px; }
   .hero h1 {font-size:clamp(2.3rem,10vw,3.65rem);}
   .hero button {margin-top:.6rem;}
 }
+
+/* Match each incoming frame to the movement of the outgoing photograph. */
+.effect-pan {animation:camera-pan .79s cubic-bezier(.61,.02,.23,1) both;}
+[data-cut="pan"] .slide-outgoing {animation:camera-pan-away .79s cubic-bezier(.61,.02,.23,1) both;}
+@keyframes camera-pan {
+  from {transform:translateX(var(--travel)) scale(1.06);filter:blur(4px);}
+  to {transform:translateX(0) scale(1);filter:blur(0);}
+}
+@keyframes camera-pan-away {to {transform:translateX(calc(0% - var(--travel))) scale(1.06);filter:blur(4px);}}
+.effect-focus {animation:camera-focus 1.05s ease-out both;}
+[data-cut="focus"] .slide-outgoing {animation:camera-defocus 1.05s ease-out both;}
+@keyframes camera-focus {
+  0%,12% {opacity:0;filter:blur(12px);transform:scale(1.11);}
+  to {opacity:1;filter:blur(0);transform:scale(1);}
+}
+@keyframes camera-defocus {to {filter:blur(9px);transform:scale(1.06);}}
+.effect-push {animation:camera-push .93s cubic-bezier(.25,.68,.2,1) both;}
+[data-cut="push"] .slide-outgoing {animation:camera-push-away .93s ease-in both;}
+@keyframes camera-push {from {opacity:0;transform:scale(.81);} to {opacity:1;transform:scale(1);}}
+@keyframes camera-push-away {to {transform:scale(1.28);filter:brightness(.77);}}
+.effect-light {animation:camera-light 1.03s ease both;}
+.slide-stage[data-cut="light"]::after {
+  content:"";position:absolute;inset:-25%;z-index:2;pointer-events:none;
+  background:linear-gradient(110deg,transparent 28%,#ffc29388 41%,#fff2d4cf 49%,#ffd2b555 60%,transparent 72%);
+  animation:lens-sweep 1.03s ease-in-out both;
+}
+@keyframes lens-sweep {from {transform:translateX(-100%);opacity:0;} 45% {opacity:.92;} to {transform:translateX(100%);opacity:0;}}
+@keyframes camera-light {from {opacity:0;} 30% {opacity:.14;} to {opacity:1;}}
+.slides figcaption .float-word {animation:caption-rise .62s var(--word-delay) ease-out both;}
+.slides figcaption:is([data-cut="pan"],[data-cut="ribbon"]) .float-word {animation-name:caption-track;}
+.slides figcaption:is([data-cut="focus"],[data-cut="film"]) .float-word {animation-name:caption-focus;}
+.slides figcaption:is([data-cut="light"],[data-cut="iris"]) .float-word {animation-name:caption-wipe;}
+@keyframes caption-rise {from {opacity:0;transform:perspective(280px) translateY(.45em) rotateX(-38deg);} to {opacity:1;transform:none;}}
+@keyframes caption-track {from {opacity:0;transform:translateX(var(--caption-shift));} to {opacity:1;transform:none;}}
+@keyframes caption-focus {from {opacity:0;filter:blur(4px);transform:scale(1.07);} to {opacity:1;filter:blur(0);transform:none;}}
+@keyframes caption-wipe {from {clip-path:inset(0 100% -20% 0);} to {clip-path:inset(0 -4% -20% -4%);}}
+.calm-album .slide-stage::after {display:none;}
+@media(prefers-reduced-motion:reduce){.slide-stage::after{display:none;}}
+@media (hover:hover) and (pointer:fine) {
+  body {cursor:url("cursor-rose.png") 2 2,auto;}
+  :is(button,a,summary,input[type="range"]):not(:disabled) {cursor:url("cursor-hand.png") 14 2,pointer;}
+  input:is([type="text"],[type="password"]) {cursor:text;}
+  button:disabled {cursor:default;}
+}

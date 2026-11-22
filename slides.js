@@ -21,10 +21,10 @@ const memories = [
   'З днем народження, моє янголятко. Це серце для тебе. І в мене є ще дещо — твій лист.'
 ];
 const slideEffects = [
-  'heart', 'fold', 'film', 'iris', 'ribbon',
-  'fold', 'iris', 'film', 'ribbon', 'heart',
-  'film', 'iris', 'heart', 'ribbon', 'fold',
-  'iris', 'ribbon', 'fold', 'film', 'heart'
+  'heart', 'pan', 'focus', 'light', 'fold',
+  'push', 'iris', 'ribbon', 'pan', 'film',
+  'focus', 'push', 'heart', 'light', 'fold',
+  'iris', 'pan', 'ribbon', 'focus', 'heart'
 ];
 
 function floatWords(element) {
@@ -75,6 +75,7 @@ function showAlbum(){
 
   async function draw(index) {
     if (index === current) return;
+    const direction = index < current ? -1 : 1;
     current = index;
     const requested = ++request;
     prev.disabled = index === 0;
@@ -91,6 +92,11 @@ function showAlbum(){
     if (requested !== request || !stage.isConnected) return;
 
     const reducedMotion = motion.matches || document.body.classList.contains('calm-album');
+    const effect = slideEffects[index];
+    stage.style.setProperty('--travel', direction * 100 + '%');
+    stage.dataset.cut = effect;
+    caption.dataset.cut = effect;
+    caption.style.setProperty('--caption-shift', direction * 24 + 'px');
     const previous = stage.lastElementChild;
     if (previous && !reducedMotion) {
       previous.className = 'slide-layer slide-outgoing';
