@@ -33,6 +33,8 @@ window.addEventListener('pageshow', (event) => {
 });
 
 
+entry.querySelectorAll('.entry-card > h1, .entry-card > p').forEach(floatWords);
+
 const motionToggles = document.querySelectorAll('[data-motion-toggle]');
 for (const button of motionToggles) {
   button.addEventListener('click', () => {

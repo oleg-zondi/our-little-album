@@ -11,6 +11,7 @@ let slideshowTimer;
 function cover(){
   clearInterval(slideshowTimer);
   app.innerHTML='<section class="hero"><div><div class="script">З днем народження, кохана!</div><h1>Наш маленький<br><em>альбом</em></h1><p>Іринко, ця пісня і двадцять наших маленьких історій — для тебе. А наприкінці я залишив тобі лист.</p><button class="primary" id="start">Відкрити альбом</button> <button id="games">Грати у квести</button></div><div class="heroart"><img src="cards/2a11.webp" alt="Ми удвох на листівці «Любов — це…»"><span class="tape"></span></div></section>';
+  app.querySelectorAll('.hero :is(.script,h1,p)').forEach(floatWords);
   start.onclick=()=>{albumMusic.openAlbum();showAlbum()};
   document.getElementById('games').onclick=()=>{albumMusic.begin();play()};
 }
@@ -58,6 +59,7 @@ function play(){
   app.querySelector('.script').textContent=chapter[0]+' · '+(index+1)+' / 20';
   app.querySelector('h2').textContent=title;
   app.querySelector('.lead').textContent=chapter[1];
+  app.querySelectorAll('.quest > :is(h2,.lead)').forEach(floatWords);
   app.querySelector('.instruction').textContent=instruction;
   app.querySelector('.progress').textContent='У твоєму альбомі '+owned.length+' із 20 листівок';
   app.querySelector('#album').append(gallery());
@@ -130,9 +132,12 @@ function play(){
 }
 function finish(fromAlbum=false){
   app.innerHTML='<section class="play"><div class="script">Для тебе особисто</div><h2>Останній <em>конверт</em></h2><p>Усі двадцять спогадів уже в альбомі.</p><button id="letterBtn" class="primary">Розпечатати лист</button><article class="letter" hidden><strong>Іринко, з днем народження, моє янголятко!</strong><p>Іноді думаю: як добре, що ти тоді наважилася приїхати. Пам’ятаю, як побачив тебе вперше. Ти трохи соромилася, а я дивився на тебе й думав: «Яка ж вона красива». Потім ми говорили про все на світі. Якби ти зараз спитала, коли я в тебе закохався, я б відповів: ще до тієї розмови.</p><p>Знаєш, чому я корчу ті дурні пики? Мені просто дуже подобається, як ти смієшся. А ще люблю, коли ти називаєш мене зайчиком. Особливо коли лежиш поруч і можна взяти тебе за руку.</p><p>Сонце, бажаю тобі сміливо братися за те, про що ти мрієш, і частіше казати: «У мене вийшло!» Я хочу бути тим, кому ти першому про це розкажеш. А троянди даруватиму й у звичайний день, просто тому, що знаю, як ти любиш квіти.</p><p>Люблю тебе, Іринко. І якби можна було повернутися до тієї першої зустрічі, я б сказав уголос те, що тоді тільки подумав: «Яка ж ти красива».</p><i>Твій зайчик, Олег ♥</i></article><div id="album"></div><button id="again">Зіграти ще раз</button></section>';
+  floatWords(app.querySelector('h2'));
   album.append(gallery(fromAlbum?all:owned));letterBtn.onclick=()=>{letterBtn.hidden=true;
     albumMusic.finale();
-    document.querySelector('article').hidden=false;
+    const letter = app.querySelector('.letter');
+    letter.querySelectorAll('strong,p,i').forEach(floatWords);
+    letter.hidden=false;
     for(let i=0;i<16;i++){const heart=document.createElement('span');heart.className='spark';heart.textContent='♥';heart.style.left=(4+Math.random()*91)+'%';heart.style.animationDelay=Math.random()*.35+'s';document.body.append(heart);setTimeout(()=>heart.remove(),2300)}};
   if(fromAlbum){again.textContent='Переглянути альбом знову';again.onclick=()=>{albumMusic.openAlbum();showAlbum()};return}
   again.onclick=()=>{albumMusic.restart();owned=[];play()}

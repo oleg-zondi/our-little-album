@@ -27,6 +27,37 @@ const slideEffects = [
   'iris', 'ribbon', 'fold', 'film', 'heart'
 ];
 
+function floatWords(element) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) {
+    if (walker.currentNode.data.trim()) textNodes.push(walker.currentNode);
+  }
+  const wordCount = textNodes.reduce((count, node) => count + node.data.trim().split(/\s+/).length, 0);
+  let index = 0;
+  for (const node of textNodes) {
+    const line = document.createDocumentFragment();
+    for (const part of node.data.split(/(\s+)/)) {
+      if (!part || /^\s+$/.test(part)) {
+        line.append(part);
+        continue;
+      }
+      const word = document.createElement('span');
+      word.className = 'float-word';
+      word.textContent = part;
+      const phase = index * 1.1;
+      word.style.setProperty('--word-delay', Math.round(index * Math.min(85, 780 / wordCount)) + 'ms');
+      word.style.setProperty('--word-x', (Math.cos(phase) * .54).toFixed(2) + 'em');
+      word.style.setProperty('--word-y', (.37 + Math.sin(phase) * .24).toFixed(2) + 'em');
+      word.style.setProperty('--word-tilt', Math.round(Math.cos(phase) * 27) + 'deg');
+      line.append(word);
+      index++;
+    }
+    node.replaceWith(line);
+  }
+  element.classList.add('floating-copy');
+}
+
 function showAlbum(){
   clearInterval(slideshowTimer);
   app.innerHTML='<section class="play slides"><div class="script">Іринці від Олега</div><figure><div class="slide-frame"><div class="slide-stage"></div><span class="frame-heart frame-heart-top" aria-hidden="true">♥</span><span class="frame-heart frame-heart-bottom" aria-hidden="true">♡</span><div class="slide-sparks" aria-hidden="true"></div></div><figcaption id="caption"></figcaption><div class="caption-hearts" aria-hidden="true">♡ ♥ ♡</div></figure><div class="nav"><button id="prevSlide">Назад</button><span id="slideNumber"></span><button id="nextSlide">Далі</button></div><details><summary>Усі 20 листівок</summary><div class="collection"></div></details><button id="toLetter" class="primary">До святкового листа</button></section>';
@@ -75,9 +106,7 @@ function showAlbum(){
     photo.addEventListener('animationend', removePrevious, {once:true});
     photo.addEventListener('animationcancel', removePrevious, {once:true});
     caption.textContent = memories[index];
-    caption.classList.remove('caption-enter');
-    void caption.offsetWidth;
-    caption.classList.add('caption-enter');
+    floatWords(caption);
     number.textContent = (index + 1) + ' / ' + all.length;
 
     sparks.replaceChildren();
