@@ -6,14 +6,21 @@ const chapters = [
 ];
 const all=chapters.flatMap(c=>c[2]);
 let owned=[];
+// прогрес квестів зберігається, щоб можна було продовжити пізніше
+try{owned=JSON.parse(localStorage.getItem('album-owned')||'[]').filter(id=>all.includes(id))}catch(e){owned=[]}
+const saveOwned=()=>{try{localStorage.setItem('album-owned',JSON.stringify(owned))}catch(e){}};
+// альбом відкривається назавжди, щойно всі квести пройдено хоч раз
+const albumOpen=()=>{try{if(localStorage.getItem('album-unlocked'))return true}catch(e){}return all.every(id=>owned.includes(id))};
 const app=document.querySelector('#app'), popup=document.querySelector('#popup');
 let slideshowTimer;
 function cover(){
   clearInterval(slideshowTimer);
-  app.innerHTML='<section class="hero"><div><div class="script">З днем народження, кохана!</div><h1>Наш маленький<br><em>альбом</em></h1><p>Іринко, ця пісня і двадцять наших маленьких історій — для тебе. А наприкінці я залишив тобі лист.</p><button class="primary" id="start">Відкрити альбом</button> <button id="games">Грати у квести</button></div><div class="heroart"><img src="cards/2a11.webp" alt="Ми удвох на листівці «Любов — це…»"><span class="tape"></span></div></section>';
+  app.innerHTML='<section class="hero"><div><div class="script">З днем народження, кохана!</div><h1>Наш маленький<br><em>альбом</em></h1><p>Іринко, ця пісня і двадцять наших маленьких історій — для тебе. А наприкінці я залишив тобі лист.</p>'+(albumOpen()
+  ?'<button class="primary" id="start">Відкрити альбом</button> <button id="games">Пройти квести ще раз</button>'
+  :'<button class="primary" id="games">'+(owned.length?'Продовжити квести':'Почати квести')+'</button> <button id="start" class="locked" disabled>🔒 Альбом відкриється після квестів · '+owned.length+' / 20</button>')+'</div><div class="heroart"><img src="cards/2a11.webp" alt="Ми удвох на листівці «Любов — це…»"><span class="tape"></span></div></section>';
   app.querySelectorAll('.hero :is(.script,h1,p)').forEach(floatWords);
-  start.onclick=()=>{albumMusic.openAlbum();showAlbum()};
-  document.getElementById('games').onclick=()=>{albumMusic.begin();play()};
+  start.onclick=()=>{if(!albumOpen())return;albumMusic.openAlbum();showAlbum()};
+  document.getElementById('games').onclick=()=>{albumMusic.begin();if(all.every(id=>owned.includes(id))){owned=[];saveOwned()}play()};
 }
 function reveal(id){prize.src='cards/'+id+'.webp';popup.showModal()}
 document.querySelector('#close').onclick=()=>popup.close();
@@ -51,7 +58,7 @@ function shuffled(values){
 }
 function play(){
   const index=all.findIndex(id=>!owned.includes(id));
-  if(index<0){finish();return}
+  if(index<0){unlocked();return}
   const [title,instruction,kind,items,answer]=quests[index], id=all[index];
   const chapter=chapters[Math.floor(index/5)];
   app.innerHTML='<section class="play quest"><div class="script"></div><h2></h2><p class="lead"></p><div class="challenge"><p class="instruction"></p><div class="board"></div><p class="feedback" aria-live="polite"></p></div><p class="progress"></p><div id="album"></div></section>';
@@ -65,7 +72,7 @@ function play(){
   app.querySelector('#album').append(gallery());
   function win(){
     if(owned.includes(id))return;
-    owned.push(id);
+    owned.push(id);saveOwned();
     reveal(id);popup.addEventListener('close',()=>{play();window.scrollTo(0,0)},{once:true});
   }
   function button(label,click,parent=area){
@@ -158,6 +165,13 @@ function play(){
     });paint()
   }
 }
+function unlocked(){
+  try{localStorage.setItem('album-unlocked','1')}catch(e){}
+  app.innerHTML='<section class="play unlocked"><div class="script">Усі 20 квестів пройдено!</div><h2>Альбом <em>відкрито</em></h2><p>Ти зібрала всі листівки. Тепер можна переглянути наш альбом від початку до кінця, а в самому кінці на тебе чекає лист.</p><button class="primary" id="openAlbumBtn">Відкрити альбом</button></section>';
+  floatWords(app.querySelector('h2'));
+  window.albumBurst?.(innerWidth/2,innerHeight/3,40);
+  openAlbumBtn.onclick=()=>{albumMusic.openAlbum();showAlbum();window.scrollTo(0,0)};
+}
 function finish(fromAlbum=false){
   app.innerHTML='<section class="play"><div class="script">Для тебе особисто</div><h2>Останній <em>конверт</em></h2><p>Усі двадцять спогадів уже в альбомі.</p><button id="letterBtn" class="primary">Розпечатати лист</button><article class="letter" hidden><strong>Іринко, з днем народження, моє янголятко!</strong><p>Іноді думаю: як добре, що ти тоді наважилася приїхати. Пам’ятаю, як побачив тебе вперше. Ти трохи соромилася, а я дивився на тебе й думав: «Яка ж вона красива». Потім ми говорили про все на світі. Якби ти зараз спитала, коли я в тебе закохався, я б відповів: ще до тієї розмови.</p><p>Знаєш, чому я корчу ті дурні пики? Мені просто дуже подобається, як ти смієшся. А ще люблю, коли ти називаєш мене зайчиком. Особливо коли лежиш поруч і можна взяти тебе за руку.</p><p>Сонце, бажаю тобі сміливо братися за те, про що ти мрієш, і частіше казати: «У мене вийшло!» Я хочу бути тим, кому ти першому про це розкажеш. А троянди даруватиму й у звичайний день, просто тому, що знаю, як ти любиш квіти.</p><p>Люблю тебе, Іринко. І якби можна було повернутися до тієї першої зустрічі, я б сказав уголос те, що тоді тільки подумав: «Яка ж ти красива».</p><i>Твій зайчик, Олег ♥</i></article><div id="album"></div><button id="again">Зіграти ще раз</button></section>';
   floatWords(app.querySelector('h2'));
@@ -168,6 +182,6 @@ function finish(fromAlbum=false){
     letter.hidden=false;
     for(let i=0;i<16;i++){const heart=document.createElement('span');heart.className='spark';heart.textContent='♥';heart.style.left=(4+Math.random()*91)+'%';heart.style.animationDelay=Math.random()*.35+'s';document.body.append(heart);setTimeout(()=>heart.remove(),2300)}};
   if(fromAlbum){again.textContent='Переглянути альбом знову';again.onclick=()=>{albumMusic.openAlbum();showAlbum()};return}
-  again.onclick=()=>{albumMusic.restart();owned=[];play()}
+  again.onclick=()=>{albumMusic.restart();owned=[];saveOwned();play()}
 }
 document.querySelector('#home').onclick=cover;
