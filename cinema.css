@@ -1,0 +1,129 @@
+/* cinema.css — склейки «як у монтажі» для cinema.js. Підключати останнім. */
+.slide-stage{perspective:900px;isolation:isolate}
+.slide-stage .slide-layer{backface-visibility:hidden;will-change:transform,filter,opacity}
+
+/* базово: вхідний кадр над вихідним */
+.slide-stage[data-mx] .slide-incoming.mx-in{z-index:2}
+.slide-stage[data-mx] .slide-outgoing.mx-out{z-index:1}
+
+/* 1. Whip pan — різкий «змах» камери з розмиттям руху */
+.slide-stage[data-mx="whip"] .mx-in{animation:mx-whip-in .62s cubic-bezier(.7,0,.2,1) both !important}
+.slide-stage[data-mx="whip"] .mx-out{animation:mx-whip-out .62s cubic-bezier(.7,0,.2,1) both !important}
+@keyframes mx-whip-in{0%{transform:translateX(110%) skewX(-12deg);filter:blur(24px) brightness(1.3)}60%{filter:blur(6px)}100%{transform:none;filter:none}}
+@keyframes mx-whip-out{to{transform:translateX(-110%) skewX(12deg);filter:blur(24px) brightness(1.3)}}
+
+/* 2. Zoom-through — пролітаємо крізь кадр у наступний */
+.slide-stage[data-mx="zoomthru"] .mx-in{animation:mx-zt-in .9s cubic-bezier(.16,1,.3,1) both !important}
+.slide-stage[data-mx="zoomthru"] .mx-out{animation:mx-zt-out .7s cubic-bezier(.7,0,.84,0) both !important}
+@keyframes mx-zt-in{0%{transform:scale(.35);opacity:0;filter:blur(16px)}55%{opacity:1}100%{transform:none;filter:none}}
+@keyframes mx-zt-out{to{transform:scale(3.2);opacity:0;filter:blur(18px)}}
+
+/* 3. Glitch — цифровий збій з розшаруванням кольорів */
+.slide-stage[data-mx="glitch"] .mx-in{animation:mx-glitch .75s steps(1,end) both !important}
+.slide-stage[data-mx="glitch"] .mx-out{animation:mx-fade .4s .3s both !important}
+@keyframes mx-glitch{
+  0%{opacity:0}
+  8%{opacity:1;clip-path:inset(10% 0 60% 0);transform:translate(-14px,0);filter:drop-shadow(6px 0 #ff2e74) drop-shadow(-6px 0 #00e5ff)}
+  16%{clip-path:inset(55% 0 20% 0);transform:translate(12px,0)}
+  24%{clip-path:inset(30% 0 40% 0);transform:translate(-8px,0) skewX(8deg)}
+  32%{clip-path:inset(0 0 75% 0);transform:translate(10px,0)}
+  40%{clip-path:inset(70% 0 0 0);transform:translate(-6px,0)}
+  48%{clip-path:inset(0 0 0 0);transform:translate(4px,0);filter:drop-shadow(4px 0 #ff2e74) drop-shadow(-4px 0 #00e5ff) hue-rotate(40deg)}
+  60%{transform:translate(-2px,0);filter:drop-shadow(2px 0 #ff2e74) drop-shadow(-2px 0 #00e5ff)}
+  100%{clip-path:inset(0);transform:none;filter:none}}
+
+/* 4. Flash — спалах фотоапарата */
+.slide-stage[data-mx="flash"] .mx-in{animation:mx-flash-in .8s ease-out both !important}
+.slide-stage[data-mx="flash"] .mx-out{animation:mx-fade .15s both !important}
+@keyframes mx-flash-in{0%{transform:scale(1.18);filter:brightness(2.5) contrast(.6)}100%{transform:none;filter:none}}
+
+/* 5. Cube — поворот 3D-куба */
+.slide-stage[data-mx="cube"] .mx-in{transform-origin:0 50%;animation:mx-cube-in .9s cubic-bezier(.65,0,.35,1) both !important}
+.slide-stage[data-mx="cube"] .mx-out{transform-origin:100% 50%;animation:mx-cube-out .9s cubic-bezier(.65,0,.35,1) both !important}
+@keyframes mx-cube-in{0%{transform:translateX(100%) rotateY(90deg);filter:brightness(.5)}100%{transform:none;filter:none}}
+@keyframes mx-cube-out{to{transform:translateX(-100%) rotateY(-90deg);filter:brightness(.4)}}
+
+/* 6. Shutter — затвор камери: кадр відкривається від центру */
+.slide-stage[data-mx="shutter"] .mx-in{animation:mx-shutter .8s cubic-bezier(.77,0,.18,1) both !important}
+.slide-stage[data-mx="shutter"] .mx-out{animation:mx-fade .5s .3s both !important}
+@keyframes mx-shutter{0%{clip-path:inset(50% 0 50% 0);transform:scale(1.1)}100%{clip-path:inset(0);transform:none}}
+
+/* 7. Light leak — теплий засвіт плівки */
+.slide-stage[data-mx="leak"] .mx-in{animation:mx-leak-in 1.1s ease both !important}
+.slide-stage[data-mx="leak"] .mx-out{animation:mx-leak-out 1.1s ease both !important}
+@keyframes mx-leak-in{0%{opacity:0;filter:brightness(1.8) sepia(.6) saturate(1.6)}50%{opacity:1}100%{filter:none}}
+@keyframes mx-leak-out{to{opacity:0;filter:brightness(1.8) sepia(.6)}}
+
+/* 8. Vortex — кадр закручується у вихор */
+.slide-stage[data-mx="vortex"] .mx-in{animation:mx-vortex-in .95s cubic-bezier(.2,.9,.25,1.05) both !important}
+.slide-stage[data-mx="vortex"] .mx-out{animation:mx-vortex-out .8s cubic-bezier(.6,0,.9,.4) both !important}
+@keyframes mx-vortex-in{0%{transform:rotate(-200deg) scale(.1);opacity:0;filter:blur(10px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes mx-vortex-out{to{transform:rotate(160deg) scale(2.2);opacity:0;filter:blur(12px)}}
+
+/* 9. Punch — удар у ритм: різкий наїзд і відскок */
+.slide-stage[data-mx="punch"] .mx-in{animation:mx-punch .7s cubic-bezier(.2,1.6,.4,1) both !important}
+.slide-stage[data-mx="punch"] .mx-out{animation:mx-fade .12s both !important}
+@keyframes mx-punch{0%{transform:scale(1.45)}100%{transform:none}}
+
+/* 10. Slice — діагональний розріз */
+.slide-stage[data-mx="slice"] .mx-in{animation:mx-slice .85s cubic-bezier(.77,0,.18,1) both !important}
+.slide-stage[data-mx="slice"] .mx-out{animation:mx-slice-out .85s cubic-bezier(.77,0,.18,1) both !important}
+@keyframes mx-slice{0%{clip-path:polygon(100% 0,100% 0,100% 100%,140% 100%);transform:translateX(8%)}100%{clip-path:polygon(-40% 0,100% 0,100% 100%,0 100%);transform:none}}
+@keyframes mx-slice-out{to{transform:translateX(-12%) scale(1.05);filter:brightness(.6)}}
+
+/* 11. Blinds — жалюзі: кадр складається зі смуг */
+.slide-stage[data-mx="blinds"] .mx-in{animation:mx-blinds .9s ease-out both !important;
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 var(--b,0%),transparent var(--b,0%) 12.5%);mask:repeating-linear-gradient(90deg,#000 0 var(--b,0%),transparent var(--b,0%) 12.5%)}
+@property --b{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes mx-blinds{0%{--b:0%}100%{--b:12.6%}}
+.slide-stage[data-mx="blinds"] .mx-out{animation:mx-fade .5s .4s both !important}
+
+/* 12. Dolly — камера «наїжджає», фон відпливає вбік */
+.slide-stage[data-mx="dolly"] .mx-in{animation:mx-dolly-in 1s cubic-bezier(.16,1,.3,1) both !important}
+.slide-stage[data-mx="dolly"] .mx-out{animation:mx-dolly-out 1s cubic-bezier(.7,0,.3,1) both !important}
+@keyframes mx-dolly-in{0%{transform:translateZ(-300px) translateY(30%) rotateX(25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes mx-dolly-out{to{transform:translateZ(200px) translateY(-25%) rotateX(-20deg);opacity:0}}
+
+@keyframes mx-fade{to{opacity:0}}
+
+/* Ефект Кена Бернса: кадр повільно наближається і зсувається, поки його дивишся */
+.slide-stage .slide-incoming.mx-kb{animation:mx-kb 9s ease-out both !important}
+@keyframes mx-kb{from{transform:none}to{transform:scale(1.09) translate(var(--kbx,0),var(--kby,0))}}
+
+/* ---------- Накладки поверх кадру ---------- */
+.mx-fx{position:absolute;inset:0;z-index:6;pointer-events:none}
+.mx-flash{background:#fff;animation:mx-o-flash .55s ease-out both}
+.mx-flash-soft{background:radial-gradient(circle,#fff 0,#ffffff00 70%);animation:mx-o-flash .45s ease-out both}
+@keyframes mx-o-flash{0%{opacity:1}100%{opacity:0}}
+.mx-leak{background:radial-gradient(60% 80% at 0% 30%,#ff9a3c 0,#ff2e7488 40%,transparent 70%),radial-gradient(50% 60% at 100% 80%,#ffd166aa 0,transparent 70%);
+  mix-blend-mode:screen;animation:mx-o-leak 1.2s ease both}
+@keyframes mx-o-leak{0%{opacity:0;transform:translateX(-30%)}40%{opacity:1}100%{opacity:0;transform:translateX(25%)}}
+.mx-streak{background:repeating-linear-gradient(0deg,#ffffff00 0 6px,#ffffff55 6px 7px);filter:blur(1px);animation:mx-o-streak .6s ease-out both}
+@keyframes mx-o-streak{0%{opacity:.9;transform:translateX(30%) scaleX(2)}100%{opacity:0;transform:translateX(-40%) scaleX(1)}}
+.mx-scan{background:repeating-linear-gradient(0deg,#0000 0 3px,#00000022 3px 4px),linear-gradient(90deg,#ff2e7433,#00e5ff33);mix-blend-mode:overlay;animation:mx-o-flash .8s steps(6) both}
+.mx-tunnel{background:radial-gradient(circle,transparent 30%,#2a144066 70%,#2a1440cc);animation:mx-o-tunnel .9s ease-out both}
+@keyframes mx-o-tunnel{0%{opacity:1;transform:scale(1.6)}100%{opacity:0;transform:scale(1)}}
+
+/* Кіношні смуги зверху/знизу під час склейки */
+.mx-letterbox::before,.mx-letterbox::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;animation:mx-bars 1.1s ease both}
+.mx-letterbox::before{top:0}.mx-letterbox::after{bottom:0}
+@keyframes mx-bars{0%,100%{height:0}25%,70%{height:9%}}
+/* поштовх камери */
+.slide-frame.mx-shake .slide-stage{animation:mx-shake .45s ease}
+@keyframes mx-shake{20%{translate:-5px 3px}40%{translate:5px -3px}60%{translate:-3px 2px}80%{translate:2px -1px}}
+
+/* ---------- Кінетичний підпис ---------- */
+.slides figcaption[data-mx] .float-word{animation-duration:.7s !important;animation-delay:calc(var(--word-delay,0s) + .25s) !important}
+.slides figcaption:is([data-mx="whip"],[data-mx="slice"],[data-mx="cube"]) .float-word{animation-name:mx-w-slide !important}
+.slides figcaption:is([data-mx="glitch"],[data-mx="punch"],[data-mx="flash"]) .float-word{animation-name:mx-w-pop !important}
+.slides figcaption:is([data-mx="zoomthru"],[data-mx="vortex"],[data-mx="dolly"]) .float-word{animation-name:mx-w-zoom !important}
+.slides figcaption:is([data-mx="shutter"],[data-mx="leak"],[data-mx="blinds"]) .float-word{animation-name:mx-w-blur !important}
+@keyframes mx-w-slide{from{opacity:0;transform:translateX(40px) skewX(-15deg)}to{opacity:1;transform:none}}
+@keyframes mx-w-pop{0%{opacity:0;transform:scale(2.2) rotate(-6deg)}60%{opacity:1;transform:scale(.92)}100%{transform:none}}
+@keyframes mx-w-zoom{from{opacity:0;transform:translateZ(-200px) scale(.4)}to{opacity:1;transform:none}}
+@keyframes mx-w-blur{from{opacity:0;filter:blur(10px);letter-spacing:.4em}to{opacity:1;filter:none;letter-spacing:normal}}
+.slides figcaption{perspective:600px}
+
+/* Без руху — звичайні переходи */
+.calm-album .mx-fx{display:none !important}
+@media (prefers-reduced-motion:reduce){.mx-fx{display:none !important}.slide-stage .slide-incoming.mx-kb{animation:none !important}}
