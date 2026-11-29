@@ -1,0 +1,70 @@
+/* interact.css — стилі для interact.js. Підключати після journal.css */
+
+/* Стрічка прогресу прокрутки */
+.ix-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:30;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#e8a0ad,#a4294a,#e2b46b);box-shadow:0 0 10px #a4294a88}
+
+/* Шапка, що ховається */
+#albumContent header{transition:transform .35s ease}
+#albumContent header.ix-hide{transform:translateY(-110%)}
+
+/* Сердечка, що злітають з поля під час набору */
+.ix-typeheart{position:fixed;z-index:40;pointer-events:none;font-style:normal;color:#d9788d;font-size:14px;
+  animation:ix-float-up 1s ease-out forwards}
+@keyframes ix-float-up{to{transform:translate(var(--x,6px),-46px) scale(1.4) rotate(-15deg);opacity:0}}
+
+/* Неправильний пароль: конверт трусить, печатка «злякано» підстрибує */
+.entry-card.ix-nope{animation:ix-nope .5s}
+@keyframes ix-nope{15%,55%{translate:-10px 0}35%,75%{translate:10px 0}}
+.entry-card.ix-nope .entry-heart{animation:ix-scared .5s !important}
+@keyframes ix-scared{40%{transform:scale(.8) rotate(-12deg)}70%{transform:scale(1.15) rotate(8deg)}}
+
+/* Кнопки: магніт і пружне натискання */
+button.ix-magnet{translate:var(--mx,0) var(--my,0);transition:translate .15s ease-out}
+button.ix-pop{animation:ix-pop .38s cubic-bezier(.3,1.8,.5,1)}
+@keyframes ix-pop{30%{scale:.93}65%{scale:1.05}100%{scale:1}}
+
+/* Поява блоків при прокрутці */
+.ix-reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s ease var(--d,0ms),transform .8s cubic-bezier(.2,.9,.3,1.1) var(--d,0ms)}
+.ix-reveal.ix-in{opacity:1;transform:none}
+.collection button.ix-reveal.ix-in:nth-child(odd){transform:rotateX(18deg) rotate(-3deg)}
+.collection button.ix-reveal.ix-in:nth-child(even){transform:rotateX(18deg) rotate(3deg)}
+
+/* Слайди: свайп, лайк, дощ сердечок, підказка */
+.slide-frame img{-webkit-user-drag:none;user-drag:none}
+.slide-frame{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ix-like{position:fixed;z-index:60;pointer-events:none;font-style:normal;color:#fff;font-size:96px;translate:-50% -50%;
+  text-shadow:0 0 0 #a4294a,0 6px 20px #a4294a99 !important;animation:ix-like 1.05s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes ix-like{0%{transform:scale(0) rotate(-15deg)}25%{transform:scale(1.2) rotate(6deg)}45%{transform:scale(.95)}70%{transform:scale(1);opacity:1}100%{transform:scale(1.4) translateY(-40px);opacity:0}}
+.ix-rain{position:fixed;top:-40px;z-index:55;pointer-events:none;font-style:normal;color:#d9788d;animation:ix-rain 2.4s ease-in forwards}
+.ix-rain:nth-child(3n){color:#a4294a}.ix-rain:nth-child(3n+1){color:#e2b46b}
+@keyframes ix-rain{to{transform:translateY(calc(100vh + 80px)) rotate(540deg)}}
+.ix-hint{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:8;pointer-events:none;white-space:nowrap;
+  background:#2b1a1dcc;color:#fff4ef;font:600 .85rem/1 var(--text,Georgia);padding:9px 14px;border-radius:999px;
+  animation:ix-hint 4.2s ease both}
+.ix-hint span{display:inline-block;animation:ix-swipe 1.2s ease-in-out infinite}
+@keyframes ix-hint{0%{opacity:0;translate:-50% 10px}10%,85%{opacity:1;translate:-50% 0}100%{opacity:0}}
+@keyframes ix-swipe{0%,100%{transform:translateX(8px)}50%{transform:translateX(-8px)}}
+
+/* Квести: шкала-сердечко */
+.progress:has(.ix-meter){display:flex !important;align-items:center;gap:10px;width:max-content;margin-inline:auto}
+.ix-meter{position:relative;width:120px;height:12px;border-radius:999px;background:#e2cdb2;border:1px solid #cdb293;overflow:hidden;box-shadow:inset 0 2px 3px #4a2a1f33}
+.ix-meter b{position:absolute;inset:0;width:var(--p);border-radius:inherit;
+  background:linear-gradient(90deg,#e8a0ad,#a4294a);box-shadow:0 0 10px #a4294a77;animation:ix-fill 1.2s .3s cubic-bezier(.2,.9,.3,1) both}
+.ix-meter b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff8,transparent) -100% 0/50% 100% no-repeat;animation:ix-shine 2.4s 1.5s infinite}
+@keyframes ix-fill{from{width:0}}
+@keyframes ix-shine{to{background-position:200% 0}}
+.ix-count{animation:ix-count .6s .2s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes ix-count{from{transform:scale(.6);opacity:0}}
+
+/* Лист: рядки проявляються як чорнило */
+.ix-ink{animation:ix-ink 1.1s ease both;animation-delay:var(--d,0ms)}
+@keyframes ix-ink{from{opacity:0;filter:blur(5px);clip-path:inset(0 100% 0 0)}60%{filter:blur(1px)}to{opacity:1;filter:none;clip-path:inset(0 0 0 0)}}
+
+/* Без руху — без ефектів */
+.calm-album :is(.ix-reveal){opacity:1 !important;transform:none !important;transition:none !important}
+.calm-album :is(.ix-ink,.ix-meter b,.ix-count){animation:none !important}
+@media (prefers-reduced-motion:reduce){
+  .ix-reveal{opacity:1 !important;transform:none !important;transition:none !important}
+  .ix-ink,.ix-meter b,.ix-count,button.ix-pop{animation:none !important}
+}
