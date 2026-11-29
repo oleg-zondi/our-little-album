@@ -35,7 +35,7 @@ html body :is(h1,h2) em,html body :is(h1,h2) em *{
 .hero h1{font-size:clamp(2.4rem,6vw,4.6rem) !important}
 .play h2{font-size:clamp(1.9rem,5vw,3rem) !important}
 html body :is(.script){font-family:var(--hand) !important;color:var(--hot) !important;font-size:1.8rem !important;text-shadow:none !important}
-html body :is(p,.lead,.instruction,label,small,figcaption,.feedback,.progress):not(.letter *){font-family:var(--body) !important}
+html body :is(p,.lead,.instruction,label,small,figcaption,.feedback,.progress):not(.letter *,.slides figcaption){font-family:var(--body) !important}
 html body .slides figcaption{font-family:var(--hand) !important;color:var(--ink) !important;text-shadow:none !important}
 html body .brand{font-family:var(--display) !important;font-size:1.1rem !important;font-weight:800;color:var(--ink) !important;text-shadow:none !important}
 html body .brand i{font-style:normal}
@@ -135,3 +135,44 @@ html body .unlocked h2 em{font-size:1.15em}
 /* Прибрати старі паперові деталі */
 .collection button::before,.collection button::after{display:none}
 html body .fx-open{background:linear-gradient(135deg,#ffe3ef,#f3e8ff) !important}
+
+/* =================== 3D У НОВОМУ СТИЛІ =================== */
+/* Заголовки: об'ємні літери (витиснуті шари) + легкий нахил у просторі */
+html body :is(.hero h1,.play h2,.entry-card h1){
+  filter:drop-shadow(1px 1px 0 #c9b6ff) drop-shadow(1px 1px 0 #b39cf5) drop-shadow(1px 1px 0 #9d84ea)
+         drop-shadow(1px 1px 0 #8b6fe0) drop-shadow(1px 1px 0 #7a5bd4) drop-shadow(4px 8px 8px #5b2a7a55) !important;
+  transform:perspective(700px) rotateX(10deg) !important;transform-origin:50% 100%;
+  animation:md-type3d 6s ease-in-out infinite !important}
+html body #music h2{filter:drop-shadow(1px 1px 0 #ff9fbf) drop-shadow(1px 1px 0 #ff6f9f) drop-shadow(1px 1px 0 #e0457c) drop-shadow(3px 6px 6px #0006) !important}
+@keyframes md-type3d{0%,100%{transform:perspective(700px) rotateX(10deg) rotateY(0)}50%{transform:perspective(700px) rotateX(4deg) rotateY(-5deg)}}
+/* градієнтні слова — з рожевою «боковиною» */
+html body :is(h1,h2) em{filter:drop-shadow(1px 1px 0 #ffb3cc) drop-shadow(1px 1px 0 #ff8db3) drop-shadow(1px 1px 0 #f2679a) drop-shadow(1px 1px 0 #d94a82) !important}
+html body .script{filter:drop-shadow(1px 1px 0 #ffc2d6) drop-shadow(2px 3px 3px #b0216a44)}
+
+/* Фото: товщина картки і стос знімків позаду */
+html body .heroart,html body .slide-frame{transform-style:preserve-3d !important;
+  box-shadow:1px 1px 0 #f3e9ff,2px 2px 0 #eadcff,3px 3px 0 #e0ceff,4px 4px 0 #d6c0fb,5px 5px 0 #cbb2f5,6px 6px 0 #c0a4ee,
+             14px 26px 34px -12px #5b2a7a88 !important}
+html body .heroart>img,html body .slide-stage{transform:translateZ(30px) !important}
+html body .heroart::after{content:"" !important;display:block !important;position:absolute;inset:0;z-index:-1;border-radius:26px;
+  background:linear-gradient(135deg,#ffd1e3,#d9c8ff) !important;transform:translateZ(-40px) rotate(-7deg) translate(-14px,10px);
+  box-shadow:0 18px 30px -14px #5b2a7a66;width:auto !important;height:auto !important;filter:none !important}
+.heroart.fx-tilt:not(:hover){animation:fx-hover3d 7s ease-in-out infinite !important}
+.slide-frame.fx-tilt:not(:hover):not(.fx-drop){animation:fx-hover3d-s 8s ease-in-out infinite !important}
+
+/* Картки: стос «аркушів» позаду головних карток */
+html body :is(.hero,.play){box-shadow:0 1px 0 #fff inset,10px 10px 0 -2px #ffd6e8,10px 10px 0 0 #ffffff99,20px 20px 0 -4px #e6d9ff,20px 20px 0 -2px #ffffff88,0 30px 60px -24px #b0216a66 !important}
+
+/* Кнопки: глибші «желейні» блоки */
+html body button:is(.primary,#close,#openAlbumBtn):not(.locked){box-shadow:0 2px 0 #ffffff55 inset,0 4px 0 #e2245f,0 7px 0 #c0164f,0 9px 0 #a0103f,0 18px 26px -10px #ff2e74aa !important}
+html body button:not(.brand,.motion-toggle,.tile,.mosaic button,.quest-map button,.collection button,.locked,.primary,#close,#openAlbumBtn){box-shadow:0 3px 0 #eddcfb,0 6px 0 #dcc6f3,0 8px 0 #c9aeea,0 16px 22px -10px #8b5cf666 !important}
+html body .board:not(.mosaic):not(.quest-map) button:nth-child(4n+1):not(:disabled){box-shadow:0 4px 0 #ffc2d6,0 8px 0 #ff9fbf,0 16px 18px -8px #ff4f8b88 !important}
+html body .board:not(.mosaic):not(.quest-map) button:nth-child(4n+2):not(:disabled){box-shadow:0 4px 0 #d3c4ff,0 8px 0 #b9a1ff,0 16px 18px -8px #8b5cf688 !important}
+html body .board:not(.mosaic):not(.quest-map) button:nth-child(4n+3):not(:disabled){box-shadow:0 4px 0 #ffd6bd,0 8px 0 #ffc09a,0 16px 18px -8px #ff9f6e88 !important}
+html body .board:not(.mosaic):not(.quest-map) button:nth-child(4n+4):not(:disabled){box-shadow:0 4px 0 #b8f2dd,0 8px 0 #8fe8c8,0 16px 18px -8px #4fdcae88 !important}
+/* ігрові столи — товщина знизу */
+html body .board:not(.mosaic):not(.quest-map){box-shadow:inset 0 2px 8px #8b5cf622,0 8px 0 #e0cff7,0 12px 0 #cdb5ef,0 28px 30px -12px #5b2a7a55 !important}
+html body .board.quest-map,html body .board.mosaic{box-shadow:0 10px 0 #d9c4f5,0 16px 0 #c2a7ec,0 36px 36px -12px #5b2a7a66 !important}
+
+.calm-album :is(.hero h1,.play h2,.entry-card h1){animation:none !important}
+@media (prefers-reduced-motion:reduce){html body :is(.hero h1,.play h2,.entry-card h1){animation:none !important}}
