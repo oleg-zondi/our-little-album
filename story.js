@@ -6,11 +6,11 @@ const chapters = [
 ];
 const all=chapters.flatMap(c=>c[2]);
 let owned=[];
-// прогрес квестів зберігається, щоб можна було продовжити пізніше
-try{owned=JSON.parse(localStorage.getItem('album-owned')||'[]').filter(id=>all.includes(id))}catch(e){owned=[]}
-const saveOwned=()=>{try{localStorage.setItem('album-owned',JSON.stringify(owned))}catch(e){}};
-// альбом відкривається назавжди, щойно всі квести пройдено хоч раз
-const albumOpen=()=>{try{if(localStorage.getItem('album-unlocked'))return true}catch(e){}return all.every(id=>owned.includes(id))};
+// кожен новий вхід — квести з нуля, альбом закритий (нічого не зберігається між входами)
+try{localStorage.removeItem('album-owned');localStorage.removeItem('album-unlocked')}catch(e){}
+let albumUnlocked=false;
+const saveOwned=()=>{};
+const albumOpen=()=>albumUnlocked||all.every(id=>owned.includes(id));
 const app=document.querySelector('#app'), popup=document.querySelector('#popup');
 let slideshowTimer;
 function cover(){
@@ -166,7 +166,7 @@ function play(){
   }
 }
 function unlocked(){
-  try{localStorage.setItem('album-unlocked','1')}catch(e){}
+  albumUnlocked=true;
   app.innerHTML='<section class="play unlocked"><div class="script">Усі 20 квестів пройдено!</div><h2>Альбом <em>відкрито</em></h2><p>Ти зібрала всі листівки. Тепер можна переглянути наш альбом від початку до кінця, а в самому кінці на тебе чекає лист.</p><button class="primary" id="openAlbumBtn">Відкрити альбом</button></section>';
   floatWords(app.querySelector('h2'));
   window.albumBurst?.(innerWidth/2,innerHeight/3,40);
