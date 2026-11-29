@@ -1,0 +1,137 @@
+/* modern.css — яскравий грайливий стиль. Підключати ОСТАННІМ серед стилів.
+   Перекриває вигляд journal.css, логіку й анімації не чіпає. */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@500;700;900&family=Caveat:wght@700&display=swap");
+
+:root{
+  --pink:#ff4f8b; --hot:#ff2e74; --violet:#8b5cf6; --peach:#ff9f6e; --sun:#ffd166; --mint:#4fdcae; --sky:#5cc8ff;
+  --ink:#2a1440; --soft:#fff5fa;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif; --hand:"Caveat",cursive;
+  --r:28px;
+}
+
+/* ---------- Фон: живий кольоровий градієнт із «плямами» ---------- */
+html{background:#ffe3ef}
+html body{color:var(--ink) !important;font-family:var(--body) !important}
+html body::after{background:
+  radial-gradient(40vmax 40vmax at 10% 10%,#ff8fb8 0,transparent 60%),
+  radial-gradient(38vmax 38vmax at 95% 20%,#b69bff 0,transparent 60%),
+  radial-gradient(45vmax 45vmax at 80% 95%,#ffc29e 0,transparent 60%),
+  radial-gradient(35vmax 35vmax at 0% 90%,#ffe08a 0,transparent 60%),
+  linear-gradient(160deg,#ffe3ef,#f3e8ff) !important;
+  animation:md-bg 18s ease-in-out infinite alternate;background-size:120% 120% !important}
+@keyframes md-bg{to{background-position:20% 10%,80% 30%,60% 80%,10% 70%,0 0}}
+.calm-album body::after,body.calm-album::after{animation:none}
+
+/* ---------- Типографіка ---------- */
+html body :is(.hero h1,.play h2,.entry-card h1,#music h2){
+  font-family:var(--display) !important;font-weight:800 !important;letter-spacing:-.02em !important;line-height:1.05 !important;
+  color:var(--ink) !important;text-shadow:none !important;transform:none !important;animation:none !important}
+html body :is(h1,h2) em,html body :is(h1,h2) em *{
+  font-family:var(--display) !important;font-style:normal;font-weight:800;
+  background:linear-gradient(90deg,var(--hot),var(--violet),var(--peach),var(--hot));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent !important;text-shadow:none !important;
+  animation:md-shine 6s linear infinite}
+@keyframes md-shine{to{background-position:300% 0}}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem) !important}
+.play h2{font-size:clamp(1.9rem,5vw,3rem) !important}
+html body :is(.script){font-family:var(--hand) !important;color:var(--hot) !important;font-size:1.8rem !important;text-shadow:none !important}
+html body :is(p,.lead,.instruction,label,small,figcaption,.feedback,.progress):not(.letter *){font-family:var(--body) !important}
+html body .slides figcaption{font-family:var(--hand) !important;color:var(--ink) !important;text-shadow:none !important}
+html body .brand{font-family:var(--display) !important;font-size:1.1rem !important;font-weight:800;color:var(--ink) !important;text-shadow:none !important}
+html body .brand i{font-style:normal}
+html body .brand-heart{color:var(--hot) !important;animation:md-beat 1.4s ease-in-out infinite;display:inline-block}
+@keyframes md-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+
+/* ---------- Картки: білі, дуже округлі, з кольоровою тінню ---------- */
+html body :is(.hero,.play,.entry-card,#music,.challenge){
+  background:#ffffffe6 !important;border:0 !important;border-radius:var(--r) !important;
+  box-shadow:0 20px 50px -20px #b0216a55,0 0 0 1px #ffffff inset,0 2px 0 #fff inset !important;
+  backdrop-filter:blur(10px)}
+.hero::before,.play::before{display:none !important}
+html body .letter{background:linear-gradient(160deg,#fff,#fff3f8) !important;border:0 !important;border-radius:var(--r) !important;
+  box-shadow:0 20px 50px -20px #b0216a55 !important;line-height:1.45 !important;padding:1.6rem 1.4rem !important}
+html body .letter,html body .letter *{font-family:var(--hand) !important;font-size:1.6rem !important;color:var(--ink) !important;text-shadow:none !important}
+html body .letter strong{color:var(--hot) !important;font-size:1.9rem !important}
+html body dialog{background:transparent !important;border:0 !important;box-shadow:none !important}
+html body dialog img{border:10px solid #fff;border-radius:22px;box-shadow:0 30px 60px -20px #000c !important}
+
+/* Шапка: «таблетка», що плаває */
+html body header{background:#ffffffcc !important;border:0 !important;border-radius:999px !important;
+  margin:10px auto 0 !important;width:calc(100% - 20px) !important;max-width:1100px !important;
+  box-shadow:0 10px 30px -12px #b0216a44 !important;backdrop-filter:blur(14px)}
+
+/* ---------- Кнопки: «желейні» ---------- */
+html body button:not(.brand,.motion-toggle,.tile,.mosaic button,.quest-map button,.collection button,.locked){
+  font:800 1rem/1.1 var(--body) !important;letter-spacing:.01em;
+  background:#fff !important;color:var(--ink) !important;border:0 !important;border-radius:18px !important;
+  padding:.85rem 1.4rem !important;
+  box-shadow:0 5px 0 #e4c9f5,0 12px 20px -8px #8b5cf655 !important;
+  transition:transform .15s,box-shadow .15s !important}
+html body button:is(.primary,#close,#openAlbumBtn):not(.locked){
+  color:#fff !important;background:linear-gradient(135deg,var(--hot),var(--peach)) !important;
+  box-shadow:0 6px 0 #c0164f,0 16px 26px -10px #ff2e74aa,inset 0 2px 0 #ffffff66 !important}
+html body button:not(.brand,.motion-toggle,.tile,.mosaic button,.quest-map button,.collection button,.locked):active{
+  transform:translateY(4px) !important;box-shadow:0 1px 0 #c0164f,0 6px 10px -6px #ff2e74aa !important}
+html body button#start.locked{font:800 .9rem/1.3 var(--body) !important;padding:.8rem 1rem !important;border-radius:18px !important;background:#ffffffaa !important;border:2px dashed #c9a8e8 !important;color:#7a5a99 !important}
+html body #musicToggle{border-radius:999px !important;padding:.5rem 1rem !important;font-size:.85rem !important}
+
+/* ---------- Фото: кругленька картка-«наліпка» ---------- */
+html body .heroart{background:#fff !important;border:0 !important;border-radius:26px !important;padding:12px 12px 12px !important;
+  box-shadow:0 24px 50px -18px #8b2a6a88 !important}
+html body .heroart img{border-radius:18px !important}
+html body .heroart .tape{background:none !important;mask:none !important;width:auto !important;height:auto !important;
+  top:-18px !important;left:auto !important;right:-14px !important;transform:rotate(12deg) !important}
+html body .heroart .tape::before{content:"💖";font-size:2.6rem;filter:drop-shadow(0 6px 8px #b0216a66)}
+html body .slide-frame{border:0 !important;border-radius:26px !important;padding:12px !important}
+html body .slide-stage{border-radius:18px !important;overflow:hidden}
+.slide-frame::before,.slide-frame::after{display:none !important}
+.slides figure::before,.slides figure::after{border:0 !important;border-radius:26px !important;background:linear-gradient(135deg,#ffd1e3,#e6d9ff) !important}
+html body .collection button{border-radius:16px !important;border:0 !important;padding:5px !important;background:#fff !important}
+
+/* Наліпки біля заголовка */
+.hero .script::after{content:" ✨";display:inline-block;animation:md-wiggle 2.4s ease-in-out infinite}
+@keyframes md-wiggle{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(12deg) scale(1.2)}}
+
+/* ---------- Вхід ---------- */
+html body .entry-card::before{background:linear-gradient(135deg,var(--hot),var(--violet)) !important;height:110px !important;
+  border-radius:var(--r) var(--r) 0 0;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+html body .entry-heart{background:radial-gradient(circle at 35% 30%,#fff,#ffe1ec 70%) !important;color:var(--hot) !important;
+  box-shadow:0 10px 24px -6px #b0216a88,0 0 0 6px #ffffff55 !important;top:70px !important}
+html body .entry-card label{font-family:var(--body) !important;font-weight:900 !important;font-size:1rem !important;color:var(--violet) !important;text-transform:uppercase;letter-spacing:.08em}
+html body .entry-card input{background:#f6efff !important;border:2px solid transparent !important;border-radius:16px !important;padding:12px 14px !important;margin-top:6px}
+html body .entry-card input:focus{border-color:var(--violet) !important;background:#fff !important;box-shadow:0 0 0 5px #8b5cf622 !important}
+
+/* ---------- Квести: кольорові фішки ---------- */
+html body .challenge::before{display:none !important}
+html body .board:not(.mosaic):not(.quest-map){background:linear-gradient(135deg,#f6efff,#ffeef5) !important;border-radius:24px !important;
+  box-shadow:inset 0 2px 8px #8b5cf622 !important}
+html body .board:not(.mosaic):not(.quest-map) button:not(.tile){border:0 !important;border-radius:16px !important;color:var(--ink) !important;font-weight:800 !important}
+html body .board:not(.mosaic):not(.quest-map) button:nth-child(4n+1):not(:disabled){background:linear-gradient(#fff,#ffe1ec) !important;box-shadow:0 6px 0 #ff9fbf,0 12px 16px -8px #ff4f8b88 !important}
+html body .board:not(.mosaic):not(.quest-map) button:nth-child(4n+2):not(:disabled){background:linear-gradient(#fff,#ece3ff) !important;box-shadow:0 6px 0 #b9a1ff,0 12px 16px -8px #8b5cf688 !important}
+html body .board:not(.mosaic):not(.quest-map) button:nth-child(4n+3):not(:disabled){background:linear-gradient(#fff,#ffeedd) !important;box-shadow:0 6px 0 #ffc09a,0 12px 16px -8px #ff9f6e88 !important}
+html body .board:not(.mosaic):not(.quest-map) button:nth-child(4n+4):not(:disabled){background:linear-gradient(#fff,#ddfbf0) !important;box-shadow:0 6px 0 #8fe8c8,0 12px 16px -8px #4fdcae88 !important}
+html body .board:not(.mosaic):not(.quest-map) button:not(.tile):disabled{background:linear-gradient(135deg,var(--hot),var(--violet)) !important;color:#fff !important;
+  box-shadow:0 1px 0 #8a1f63,0 0 22px #ff4f8b88 !important}
+html body .board.quest-map{background:linear-gradient(135deg,#ffe1ec,#e6dcff) !important;border-radius:18px !important}
+html body .board.quest-map button{background:#fff !important;border:0 !important;border-radius:10px !important;box-shadow:0 4px 0 #e2cdf5 !important}
+html body .board.quest-map button:disabled{background:linear-gradient(135deg,var(--violet),#5b3bc4) !important;box-shadow:0 12px 0 #3f2896,0 20px 14px -6px #2a146688 !important}
+html body .board.mosaic{background:linear-gradient(135deg,#ffd1e3,#e6d9ff) !important;border-radius:18px !important}
+html body .quest-note{background:linear-gradient(135deg,var(--sun),#ffb86b) !important;color:#4a2600 !important;border-radius:18px !important}
+.ix-meter{background:#efe3ff !important;border:0 !important}
+.ix-meter b{background:linear-gradient(90deg,var(--hot),var(--violet),var(--peach)) !important}
+html body .progress{max-width:100% !important;width:auto !important;flex-wrap:wrap;justify-content:center;font-size:.9rem !important;background:#fff !important;box-shadow:0 8px 18px -10px #8b5cf655 !important;font-family:var(--body) !important;font-weight:800}
+
+/* ---------- Музика і підвал ---------- */
+html body #music{background:linear-gradient(135deg,#2a1440,#5b2a7a) !important;color:#fff !important}
+html body #music h2{color:#fff !important}
+html body #music p,html body #music a{color:#ffd6e6 !important}
+html body .album-footer{border:0 !important}
+html body .album-footer p{font-family:var(--display) !important;font-size:1rem !important;color:var(--ink) !important;text-shadow:none !important}
+
+/* ---------- Екран «Альбом відкрито» ---------- */
+html body .unlocked{background:linear-gradient(135deg,#fff,#fff0f7) !important}
+html body .unlocked h2 em{font-size:1.15em}
+
+/* Прибрати старі паперові деталі */
+.collection button::before,.collection button::after{display:none}
+html body .fx-open{background:linear-gradient(135deg,#ffe3ef,#f3e8ff) !important}
